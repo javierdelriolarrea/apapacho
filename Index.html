@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apapacho by Nat Guindi · Productos artesanos hechos con amor</title>
+<meta name="description" content="Salsas macha y dátiles rellenos bañados en chocolate, hechos a mano por Nat Guindi. Pedidos por WhatsApp.">
+<meta name="theme-color" content="#ff6b1f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Fraunces:opsz,wght,SOFT@9..144,600..900,100&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{
+  --rosa:#f9cfd6; --naranja:#ff6b1f; --aceite:#c62a0d; --morita:#3a1410;
+  --arbol:#d7261e; --arandano:#3f2160; --semilla:#fff3e6;
+  --chocolate:#2a1a14; --leche:#8a5a3b; --cacahuate:#d9a066;
+  --display:"Fraunces",Georgia,serif;
+  --texto:"Bricolage Grotesque",system-ui,sans-serif;
+  --nav-h:68px;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--rosa);color:var(--morita);font-family:var(--texto);font-size:1.0625rem;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);font-variation-settings:"SOFT" 100;font-weight:800;line-height:.95;letter-spacing:-.02em}
+.wrap{width:min(1080px,100% - 2.5rem);margin-inline:auto}
+section{scroll-margin-top:var(--nav-h)}
+.titulo{font-size:clamp(2.6rem,7vw,4.4rem);margin-bottom:.8rem}
+.sub{font-size:1.2rem;max-width:46ch;margin-bottom:2.5rem}
+.etiqueta{font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:.85rem;margin-bottom:1rem}
+
+/* ---------- Botones ---------- */
+.btn{display:inline-flex;align-items:center;gap:.5em;background:var(--morita);color:var(--semilla);border:0;border-radius:999px;padding:.85em 1.4em;font:700 1.05rem/1 var(--texto);text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .2s,background-color .6s,color .6s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.btn.claro{background:var(--semilla);color:var(--morita)}
+.btn.linea{background:transparent;color:inherit;box-shadow:inset 0 0 0 2.5px currentColor}
+.btn.linea:hover{box-shadow:inset 0 0 0 2.5px currentColor,0 6px 0 rgba(0,0,0,.12)}
+.btn.chico{padding:.7em 1.15em;font-size:.95rem}
+.btn svg{width:1.15em;height:1.15em;flex:none}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.btn:focus-visible,.tab:focus-visible,.contador button:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+
+/* ---------- Menú ---------- */
+.nav{position:sticky;top:0;z-index:50;background:var(--naranja);transition:box-shadow .3s}
+.nav.sombra{box-shadow:0 2px 0 rgba(58,20,16,.15)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:var(--nav-h)}
+.logo{font-family:var(--display);font-variation-settings:"SOFT" 100;font-weight:900;font-size:1.7rem;letter-spacing:-.03em;text-decoration:none}
+.menu{display:flex;gap:1.8rem;list-style:none;padding:0}
+.menu a{position:relative;text-decoration:none;font-weight:600}
+.menu a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.menu a:hover::after{transform:scaleX(1)}
+@media(max-width:760px){.menu{display:none}}
+
+/* ---------- Portada con goteo ---------- */
+.portada{position:relative;z-index:2;background:var(--naranja);text-align:center;padding:clamp(2.5rem,7vw,5rem) 0 clamp(2.5rem,5vw,4rem)}
+.portada h1{font-size:clamp(4.2rem,17vw,10.5rem);font-weight:900}
+.firma{font-family:var(--display);font-weight:600;font-size:clamp(1.1rem,2.4vw,1.5rem);margin-top:.4rem}
+.claim{font-size:clamp(1.25rem,2.8vw,1.7rem);font-weight:500;max-width:30ch;margin:1.4rem auto 2rem}
+.acciones{display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem}
+.goteo{position:absolute;left:0;right:0;top:calc(100% - 40px);height:260px;pointer-events:none;filter:url(#goo)}
+.goteo::before{content:"";position:absolute;inset:0 0 auto;height:44px;background:var(--naranja)}
+.goteo span{position:absolute;top:0;left:var(--x);width:var(--w);height:calc(var(--h) + var(--extra,0px));background:var(--naranja);border-radius:0 0 999px 999px;animation:chorrea var(--t) ease-in-out var(--d) infinite alternate}
+.goteo span::after{content:"";position:absolute;left:50%;bottom:calc(var(--w) * -.35);width:calc(var(--w) * 1.2);aspect-ratio:1;border-radius:50%;background:inherit;transform:translateX(-50%)}
+@keyframes chorrea{to{height:calc(var(--h) * 1.45 + var(--extra,0px))}}
+
+/* ---------- Intro ---------- */
+.intro{padding:clamp(10rem,18vw,13rem) 0 clamp(4rem,8vw,6rem)}
+.intro .titulo{max-width:14ch;margin-bottom:2.5rem}
+.intro-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2.2rem}
+.intro-grid h3{font-size:1.7rem;color:var(--aceite);margin-bottom:.6rem}
+.intro-grid a{font-weight:700}
+@media(max-width:860px){.intro-grid{grid-template-columns:1fr}}
+
+/* ---------- Productos con selector ---------- */
+.producto{--bg:var(--morita);--fg:var(--semilla);--acento:var(--naranja);background:var(--bg);color:var(--fg);padding:clamp(4rem,9vw,7rem) 0;transition:background-color .6s ease,color .6s ease}
+.producto .etiqueta{color:var(--acento);transition:color .6s}
+.prod-grid{display:grid;grid-template-columns:1.1fr .9fr;grid-template-areas:"texto foto" "tabs tabs";gap:clamp(2rem,5vw,4rem);align-items:center}
+.prod-texto{grid-area:texto}
+.prod-texto h2{font-size:clamp(2.8rem,7vw,4.8rem);margin-bottom:1rem}
+.desc{font-size:1.2rem;max-width:38ch;min-height:5.5em}
+.precio{font-family:var(--display);font-weight:700;font-size:1.8rem;margin:1.2rem 0 1.5rem}
+.precio small{font-family:var(--texto);font-size:1rem;font-weight:500;opacity:.8}
+.producto .btn{background:var(--fg);color:var(--bg)}
+.cambia{animation:aparece .45s ease}
+@keyframes aparece{from{opacity:0;transform:translateY(10px)}}
+.foto{grid-area:foto;position:relative;aspect-ratio:4/5;border-radius:28px;overflow:hidden;background:color-mix(in srgb,var(--fg) 10%,transparent)}
+.foto img{width:100%;height:100%;object-fit:cover}
+.foto-ph{display:none;position:absolute;inset:0;place-content:center;text-align:center;padding:2rem;font-family:var(--display);font-weight:700;font-size:1.4rem}
+.foto-ph::before{content:"";display:block;width:45%;aspect-ratio:1;margin:0 auto 1.2rem;border-radius:50% 50% 46% 54%/60% 60% 40% 40%;background:var(--acento);transition:background-color .6s}
+.foto.sin-foto img{display:none}
+.foto.sin-foto .foto-ph{display:grid}
+.tabs{grid-area:tabs;display:flex;flex-wrap:wrap;gap:.7rem}
+.tab{font:600 1rem var(--texto);color:var(--fg);background:transparent;border:0;border-radius:999px;box-shadow:inset 0 0 0 2px currentColor;padding:.75em 1.3em;cursor:pointer;transition:background-color .25s,color .25s}
+.tab[aria-selected="true"]{background:var(--fg);color:var(--bg)}
+@media(max-width:860px){
+  .prod-grid{grid-template-columns:1fr;grid-template-areas:"foto" "tabs" "texto";gap:1.5rem}
+  .foto{aspect-ratio:1}
+  .desc{min-height:0}
+}
+
+/* ---------- Packs y caja ---------- */
+.packs{padding:clamp(4rem,9vw,7rem) 0}
+.packs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.pack{position:relative;display:flex;flex-direction:column;gap:.6rem;background:var(--semilla);border-radius:24px;padding:1.8rem;box-shadow:0 0 0 2px var(--morita)}
+.pack h3{font-size:1.9rem}
+.pack ul{flex:1;padding-left:1.1rem}
+.pack .precio{font-size:1.4rem;margin:.4rem 0 .8rem}
+.pack .btn{align-self:flex-start}
+.pack.destacado{background:var(--morita);color:var(--semilla)}
+.pack.destacado .btn{background:var(--semilla);color:var(--morita)}
+.sello{position:absolute;top:-.8rem;right:1.2rem;background:var(--naranja);color:var(--morita);font-weight:700;font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;padding:.35em .9em;border-radius:999px}
+.caja{display:grid;grid-template-columns:.9fr 1.1fr;gap:2.5rem;margin-top:3rem;background:var(--aceite);color:var(--semilla);border-radius:32px;padding:clamp(1.8rem,4vw,3rem)}
+.caja h3{font-size:clamp(2.2rem,5vw,3.4rem);margin-bottom:1rem}
+.items{list-style:none;padding:0}
+.items .grupo{font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:.8rem;opacity:.8;padding-top:1.2rem}
+.items .grupo:first-child{padding-top:0}
+.item{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0;border-bottom:1px solid rgba(255,243,230,.25)}
+.item small{display:block;opacity:.8}
+.contador{display:flex;align-items:center;gap:.6rem}
+.contador button{width:2.3rem;height:2.3rem;border:0;border-radius:50%;background:var(--semilla);color:var(--aceite);font:700 1.25rem/1 var(--texto);cursor:pointer}
+.contador output{min-width:1.6ch;text-align:center;font-weight:700;font-size:1.1rem}
+.regalo{display:flex;align-items:center;gap:.6rem;margin-top:1.2rem;font-weight:600}
+.regalo input{width:1.2rem;height:1.2rem;accent-color:var(--semilla)}
+.resumen{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;margin-top:1.5rem}
+.total{font-family:var(--display);font-weight:800;font-size:1.9rem}
+.caja .btn{background:var(--semilla);color:var(--aceite)}
+@media(max-width:860px){.packs-grid,.caja{grid-template-columns:1fr}.caja{gap:1.2rem}}
+
+/* ---------- Historia ---------- */
+.historia{--fg:var(--morita);--acento:var(--rosa);background:var(--semilla);padding:clamp(4rem,9vw,7rem) 0}
+.hist-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+.historia p+p{margin-top:1rem}
+.historia .texto{font-size:1.15rem;max-width:52ch}
+@media(max-width:860px){.hist-grid{grid-template-columns:1fr}.historia .foto{aspect-ratio:1}}
+
+/* ---------- Cómo pedir ---------- */
+.como{background:var(--morita);color:var(--semilla);padding:clamp(4rem,9vw,7rem) 0}
+.pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;list-style:none;padding:0;margin:2.5rem 0 3.5rem;counter-reset:p}
+.pasos li{counter-increment:p;font-size:1.1rem}
+.pasos li::before{content:counter(p);display:grid;place-items:center;width:3rem;height:3rem;margin-bottom:1rem;border-radius:50%;background:var(--naranja);color:var(--morita);font:800 1.4rem var(--display)}
+.pasos strong{display:block;font-family:var(--display);font-size:1.5rem;margin-bottom:.3rem}
+.como h3{font-size:2rem;margin-bottom:1rem}
+.zonas-lista{display:flex;flex-wrap:wrap;gap:.6rem;list-style:none;padding:0}
+.zonas-lista li{border-radius:999px;box-shadow:inset 0 0 0 2px currentColor;padding:.45em 1em;font-weight:600}
+.nota{margin-top:1rem;opacity:.85}
+@media(max-width:860px){.pasos{grid-template-columns:1fr}}
+
+/* ---------- Cierre ---------- */
+.cierre{background:var(--aceite);color:var(--semilla);text-align:center;padding:clamp(5rem,10vw,8rem) 0 2.5rem}
+.cierre h2{font-size:clamp(3rem,10vw,6.5rem);margin-bottom:1rem}
+.cierre .sub{margin:0 auto 2.2rem}
+footer{margin-top:clamp(4rem,8vw,6rem);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;opacity:.9;font-size:.95rem}
+footer .logo{font-size:1.4rem}
+
+/* ---------- Entradas ---------- */
+.js .entra{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.js .entra.visto{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .js .entra{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- Filtro que hace que las gotas se fundan como líquido -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="goo">
+    <feGaussianBlur in="SourceGraphic" stdDeviation="8"/>
+    <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10"/>
+  </filter>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8.5 8.5 0 1 1 8 18.8L4 20z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></symbol>
+</svg>
+
+<nav class="nav" aria-label="Principal">
+  <div class="wrap">
+    <a class="logo" href="./" aria-label="Apapacho, inicio">apapacho</a>
+    <ul class="menu">
+      <li><a href="#salsas">Salsas</a></li>
+      <li><a href="#datiles">Dátiles</a></li>
+      <li><a href="#packs">Packs</a></li>
+      <li><a href="#historia">Nuestra historia</a></li>
+    </ul>
+    <a class="btn chico" data-wa href="#" target="_blank" rel="noopener"><svg><use href="#i-chat"/></svg>Pedir</a>
+  </div>
+</nav>
+
+<header class="portada">
+  <div class="wrap">
+    <h1>apapacho</h1>
+    <p class="firma">by Nat Guindi</p>
+    <p class="claim">Productos artesanos hechos con amor.</p>
+    <div class="acciones">
+      <a class="btn" href="#salsas">Ver productos</a>
+      <a class="btn linea" data-wa href="#" target="_blank" rel="noopener"><svg><use href="#i-chat"/></svg>Pedir por WhatsApp</a>
+    </div>
+  </div>
+  <div class="goteo" aria-hidden="true"></div>
+</header>
+
+<section class="intro">
+  <div class="wrap">
+    <h2 class="titulo entra">Hecho a mano, en lotes pequeños.</h2>
+    <div class="intro-grid">
+      <div class="entra">
+        <h3>Salsas macha</h3>
+        <p>Chiles seleccionados y tostados a mano en aceite de oliva extra virgen prensado en frío. Lotes pequeños para que cada frasco salga como tiene que salir.</p>
+      </div>
+      <div class="entra">
+        <h3>Dátiles rellenos</h3>
+        <p>Abrimos cada dátil a mano, lo rellenamos y lo bañamos en chocolate. Uno por uno, sin atajos.</p>
+      </div>
+      <div class="entra">
+        <h3>Nat Guindi</h3>
+        <p>Detrás de cada frasco y cada caja está Nat. [Adelanto breve de su historia.] <a href="#historia">Conoce su historia →</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Sección reutilizable: se rellena desde PRODUCTOS (en el script) -->
+<section class="producto" id="salsas" data-grupo="salsas">
+  <div class="wrap">
+    <p class="etiqueta">Salsas macha</p>
+    <div class="prod-grid">
+      <div class="prod-texto">
+        <h2 data-nombre></h2>
+        <p class="desc" data-desc></p>
+        <p class="precio" data-precio></p>
+        <a class="btn" data-pedir href="#" target="_blank" rel="noopener"><svg><use href="#i-chat"/></svg>Pedir esta</a>
+      </div>
+      <figure class="foto"><img alt=""><span class="foto-ph" data-ph></span></figure>
+      <div class="tabs" role="tablist" aria-label="Sabores de salsa" data-tabs></div>
+    </div>
+  </div>
+</section>
+
+<section class="producto" id="datiles" data-grupo="datiles">
+  <div class="wrap">
+    <p class="etiqueta">Dátiles rellenos</p>
+    <div class="prod-grid">
+      <div class="prod-texto">
+        <h2 data-nombre></h2>
+        <p class="desc" data-desc></p>
+        <p class="precio" data-precio></p>
+        <a class="btn" data-pedir href="#" target="_blank" rel="noopener"><svg><use href="#i-chat"/></svg>Pedir estos</a>
+      </div>
+      <figure class="foto"><img alt=""><span class="foto-ph" data-ph></span></figure>
+      <div class="tabs" role="tablist" aria-label="Sabores de dátiles" data-tabs></div>
+    </div>
+  </div>
+</section>
+
+<section class="packs" id="packs">
+  <div class="wrap">
+    <h2 class="titulo entra">Packs y cajas regalo</h2>
+    <p class="sub entra">Combina picante y dulce. Elige uno de nuestros packs o arma tu propia caja.</p>
+    <div class="packs-grid" data-packs></div>
+
+    <div class="caja entra">
+      <div>
+        <h3>Arma tu caja</h3>
+        <p>Elige lo que quieras y te mandamos el pedido listo por WhatsApp.</p>
+        <label class="regalo"><input type="checkbox" data-regalo> Es para regalo</label>
+      </div>
+      <div>
+        <ul class="items" data-items></ul>
+        <div class="resumen">
+          <span class="total" data-total>$0 MXN</span>
+          <button class="btn" type="button" data-pedir-caja disabled><svg><use href="#i-chat"/></svg>Pedir mi caja</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="historia" id="historia">
+  <div class="wrap hist-grid">
+    <figure class="foto entra"><img src="assets/nat.jpg" alt="Nat Guindi"><span class="foto-ph">Foto: Nat</span></figure>
+    <div class="entra">
+      <p class="etiqueta">Nuestra historia</p>
+      <h2 class="titulo">Hola, soy Nat.</h2>
+      <div class="texto">
+        <p>[Aquí va la historia de Nat: cómo empezó, de dónde vienen las recetas.]</p>
+        <p>[Por qué "Apapacho" y qué significa para ella cocinar para otros.]</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="como" id="pedir">
+  <div class="wrap">
+    <h2 class="titulo entra">Cómo pedir</h2>
+    <ol class="pasos">
+      <li class="entra"><strong>Escríbenos</strong>Por WhatsApp o Instagram (@apapachobynatguindi).</li>
+      <li class="entra"><strong>Elige</strong>Dinos qué productos y cuántos, o qué pack quieres.</li>
+      <li class="entra"><strong>Recibe</strong>Acordamos día y lugar de entrega. ¡Listo!</li>
+    </ol>
+    <h3 class="entra">Entregamos en</h3>
+    <ul class="zonas-lista entra" data-zonas></ul>
+    <p class="nota">Todos los envíos tienen costo extra.</p>
+  </div>
+</section>
+
+<section class="cierre">
+  <div class="wrap">
+    <h2 class="entra">¿Se te antojó?</h2>
+    <p class="sub entra">Escríbenos y armamos tu pedido.</p>
+    <a class="btn claro entra" data-wa href="#" target="_blank" rel="noopener"><svg><use href="#i-chat"/></svg>Pedir por WhatsApp</a>
+    <footer>
+      <span class="logo">apapacho</span>
+      <span>Hecho en casa por Nat Guindi · <a href="https://instagram.com/apapachobynatguindi" target="_blank" rel="noopener">Instagram</a></span>
+      <span>© <span data-anio></span></span>
+    </footer>
+  </div>
+</section>
+
+<script>
+/* =========== CONFIGURACIÓN: todo lo editable está aquí =========== */
+const TEL = "525543774702"; // 52 + número a 10 dígitos, sin espacios
+
+const PRODUCTOS = {
+  salsas: {
+    singular: "Salsa macha",
+    variantes: [
+      { id:"morita", nombre:"Morita", precio:250, unidad:"el frasco",
+        desc:"Chile morita en aceite de oliva extra virgen prensado en frío. Ahumada, profunda y con un picor que se queda.",
+        foto:"assets/salsa-morita.jpg", bg:"#3a1410", fg:"#fff3e6", acento:"#ff6b1f" },
+      { id:"arbol", nombre:"De árbol", precio:250, unidad:"el frasco",
+        desc:"Chile de árbol en el mismo aceite de oliva. Más brava y directa: para quien lo quiere picante de verdad.",
+        foto:"assets/salsa-arbol.jpg", bg:"#ff6b1f", fg:"#3a1410", acento:"#fff3e6" },
+      { id:"arandano", nombre:"Morita con arándano", tab:"Con arándano", precio:280, unidad:"el frasco",
+        desc:"Nuestra morita con arándano: el ahumado del chile con un fondo dulce y ácido. La más especial.",
+        foto:"assets/salsa-arandano.jpg", bg:"#3f2160", fg:"#fff3e6", acento:"#f9cfd6" }
+    ]
+  },
+  datiles: {
+    singular: "Dátiles",
+    variantes: [ // PRECIOS Y TEXTOS PROVISIONALES
+      { id:"pb-amargo", nombre:"Peanut butter y chocolate amargo", tab:"PB · Amargo", precio:180, unidad:"caja de 6",
+        desc:"Dátil relleno de crema de cacahuate y bañado en chocolate amargo. Hechos a mano, uno por uno.",
+        foto:"assets/datil-pb-amargo.jpg", bg:"#2a1a14", fg:"#fff3e6", acento:"#d9a066" },
+      { id:"pb-leche", nombre:"Peanut butter y chocolate con leche", tab:"PB · Con leche", precio:180, unidad:"caja de 6",
+        desc:"El mismo relleno de crema de cacahuate, bañado en chocolate con leche. Más suave y más goloso.",
+        foto:"assets/datil-pb-leche.jpg", bg:"#8a5a3b", fg:"#fff3e6", acento:"#f3c98b" },
+      { id:"especial", nombre:"Relleno especial", tab:"Especial", precio:null, unidad:"caja de 6",
+        desc:"[Por definir: otro relleno, bañado en chocolate con leche.]",
+        foto:"assets/datil-especial.jpg", bg:"#d9a066", fg:"#3a1410", acento:"#c62a0d" }
+    ]
+  }
+};
+
+const PACKS = [ // PROVISIONALES
+  { nombre:"Trío macha", contenido:["3 salsas macha","Elige los sabores (se pueden repetir)"], p
